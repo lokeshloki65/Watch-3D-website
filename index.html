@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROLEX · PERPETUAL 2027 — Swiss 3D Horology</title>
+  <meta name="description" content="2027 Rolex Geneva Interactive 3D Experience — Liquid Glass interface, seamless color-matched architecture, interactive 3-Circle Orbital Showcase, full-HD 3D Calibre, Five Legends, Day & Night Chromalight, and one-click AUTO Cinema Showcase." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- 2027 LIQUID GLASS FLOATING NAVBAR + STACKED ROLEX CROWN + ONE-CLICK AUTO SHOWCASE -->
+  <header class="liquid-nav" id="topbar">
+    <a href="#journey" class="rolex-brand-stack" aria-label="Rolex Home">
+      <svg class="rolex-crown-top" viewBox="0 0 64 50" fill="none" aria-hidden="true">
+        <path d="M13 40h38v4.2H13V40zm2.4-4.2L8.5 15.5l9.8 11.8L22.5 10l9.5 17.2L41.5 10l4.2 17.3 9.8-11.8-6.9 20.3H15.4z" fill="currentColor"/>
+        <circle cx="8.5" cy="12" r="2.6" fill="currentColor"/>
+        <circle cx="22.5" cy="6.8" r="2.8" fill="currentColor"/>
+        <circle cx="32" cy="4" r="3.1" fill="currentColor"/>
+        <circle cx="41.5" cy="6.8" r="2.8" fill="currentColor"/>
+        <circle cx="55.5" cy="12" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="rolex-wordmark">ROLEX</span>
+    </a>
+
+    <nav class="liquid-nav-links" id="navLinksWrap" aria-label="Primary Navigation">
+      <div class="nav-glass-pill" id="navGlassPill" aria-hidden="true"></div>
+      <a href="#journey" class="ln-link active" data-sec="journey">Collection</a>
+      <a href="#calibre" class="ln-link" data-sec="calibre">Calibre</a>
+      <a href="#orbit-stage" class="ln-link" data-sec="orbit-stage">3D Orbit</a>
+      <a href="#alchemy" class="ln-link" data-sec="alchemy">Alchemy</a>
+      <a href="#mastery" class="ln-link" data-sec="mastery">Mastery</a>
+      <a href="#collection" class="ln-link" data-sec="collection">Five Legends</a>
+      <a href="#daynight" class="ln-link" data-sec="daynight">Day &amp; Night</a>
+    </nav>
+
+    <!-- DEDICATED LIQUID-GLASS AUTO CINEMA DIRECTOR BUTTON -->
+    <button type="button" class="liquid-auto-btn" id="autoDirectorBtn" aria-label="Start Full Auto Showcase">
+      <span class="auto-dot"></span>
+      <span id="autoBtnLabel">AUTO</span>
+    </button>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 1: SNAPPY 3-STOP FLOATING WATCH JOURNEY                             -->
+  <!-- ======================================================================= -->
+  <section class="journey-runway" id="journey">
+    <div class="journey-sticky" id="journeySticky">
+      <div class="journey-atmosphere" id="journeyAtmo"></div>
+      <div class="journey-rays" aria-hidden="true"></div>
+      <div class="journey-halo-ring" id="journeyHaloRing" aria-hidden="true">
+        <div class="halo-circle c1"></div>
+        <div class="halo-circle c2"></div>
+      </div>
+
+      <div class="journey-watermark-wrap" aria-hidden="true">
+        <span class="journey-mega-wm" id="heroMegaWm">DAYTONA</span>
+      </div>
+
+      <!-- STOP 1: HERO -->
+      <div class="stop-layer stop-1" id="stop1">
+        <div class="hero-copy-top">
+          <div class="hero-kicker" id="heroKicker">OYSTER PERPETUAL · COSMOGRAPH DAYTONA 126506</div>
+          <h1 class="hero-headline">
+            Time, Sculpted in <span class="accent-word" id="heroAccentWord">Platinum.</span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom-dock">
+          <div class="hero-specs-strip">
+            <div><small>CALIBRE</small><strong id="hSpecCal">4131 Perpetual</strong></div>
+            <div><small>CASE</small><strong id="hSpecCase">40 mm · 950 Platinum</strong></div>
+            <div><small>POWER RESERVE</small><strong id="hSpecRes">72 Hours</strong></div>
+            <div><small>INDIA RETAIL</small><strong class="accent-val" id="hSpecPrice">₹72,50,000</strong></div>
+          </div>
+          <div class="hero-switcher" id="heroSwitcher" role="tablist" aria-label="Switch Hero Timepiece"></div>
+        </div>
+      </div>
+
+      <!-- STOP 2: LIQUID GLASS 40MM / -2 +2 PRECISION BOXES -->
+      <div class="stop-layer stop-2" id="stop2">
+        <div class="specs-column">
+          <span class="editorial-tag">PRECISION ENGINEERING</span>
+          <h2 class="pro-heading">Crafted for<br /><span class="gold-grad">Absolute Accuracy.</span></h2>
+          <p class="pro-body">
+            Machined from solid precious alloys and certified twice in Geneva to surpass official Swiss chronometer tolerances.
+          </p>
+
+          <div class="glass-spec-grid">
+            <div class="glass-box">
+              <span class="gb-label">CASE DIAMETER</span>
+              <strong class="gb-value">40 MM</strong>
+              <span class="gb-note">Oyster Monobloc Case</span>
+            </div>
+            <div class="glass-box">
+              <span class="gb-label">CHRONOMETER</span>
+              <strong class="gb-value">−2 / +2</strong>
+              <span class="gb-note">Seconds / Day Certified</span>
+            </div>
+            <div class="glass-box">
+              <span class="gb-label">OSCILLATION</span>
+              <strong class="gb-value">28,800</strong>
+              <span class="gb-note">Vibrations Per Hour</span>
+            </div>
+            <div class="glass-box">
+              <span class="gb-label">WATERPROOF</span>
+              <strong class="gb-value">100 M</strong>
+              <span class="gb-note">Triplock Sealed Crown</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 3: COFFEE-GOLD 18K EVEROSE + CLEAN BORDERLESS PARTS -->
+      <div class="stop-layer stop-3" id="stop3">
+        <div class="anatomy-column">
+          <span class="editorial-tag everose-tag">18K EVEROSE · ANATOMY</span>
+          <h2 class="pro-heading">Every Part.<br /><span class="everose-grad">Pure Perfection.</span></h2>
+
+          <div class="editorial-parts-list">
+            <div class="ep-item">
+              <span class="ep-num">01</span>
+              <div>
+                <strong>Cerachrom Bidirectional Bezel</strong>
+                <p>Matte black ceramic engraved with raised, mirror-polished numerals impervious to scratches.</p>
+              </div>
+            </div>
+            <div class="ep-item">
+              <span class="ep-num">02</span>
+              <div>
+                <strong>18K Everose Gold Monobloc Case</strong>
+                <p>Exclusive warm coffee-rose gold alloy cast in Rolex's Geneva foundry for lifelong brilliance.</p>
+              </div>
+            </div>
+            <div class="ep-item">
+              <span class="ep-num">03</span>
+              <div>
+                <strong>Anti-Reflective Sapphire Crystal</strong>
+                <p>Virtually scratchproof corundum crystal with Cyclops lens magnifying the date 2.5×.</p>
+              </div>
+            </div>
+            <div class="ep-item">
+              <span class="ep-num">04</span>
+              <div>
+                <strong>Oysterflex High-Performance Strap</strong>
+                <p>Flexible titanium-nickel alloy blades overmolded with sculpted satin-black elastomer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING 3D WATCH STAGE -->
+      <div class="floating-watch-stage" id="floatingWatchStage">
+        <div class="floating-watch-rig" id="floatingWatchRig">
+          <div class="watch-back-glow" id="watchBackGlow"></div>
+          <img src="assets/watches/watch_01_daytona.webp" alt="Rolex Hero Watch" class="fw-watch fw-primary" id="fwPrimary" draggable="false" />
+          <img src="assets/watches/watch_03_yachtmaster.webp" alt="Rolex 18K Everose Yacht-Master" class="fw-watch fw-everose" id="fwEverose" draggable="false" />
+          <div class="watch-glass-flare" id="watchGlassFlare"></div>
+        </div>
+        <div class="watch-floor-shadow"></div>
+      </div>
+
+      <!-- Seamless bottom fade into Act 2 -->
+      <div class="seam-fade-bottom dark-seam"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 2: 3D SEQUENCE #1 — PURE FULL-HD 360° & EXPLODED CALIBRE 4131       -->
+  <!-- ======================================================================= -->
+  <section class="pure-cinema-runway calibre-runway" id="calibre">
+    <div class="pure-cinema-sticky" id="calibreStage" title="Scroll or drag horizontally to rotate in 3D">
+      <div class="pure-cinema-glow calibre-ambient"></div>
+      <canvas id="calibreCanvas" class="pure-cinema-canvas" width="1600" height="900"></canvas>
+      <div class="pure-edge-fade"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 3: INTERACTIVE 3-CIRCLE ORBITAL WATCH STAGE                         -->
+  <!-- ======================================================================= -->
+  <section class="orbit-section" id="orbit-stage">
+    <div class="seam-fade-top dark-seam"></div>
+    <div class="orbit-atmo" id="orbitAtmo"></div>
+    <div class="orbit-bg-word" id="orbitBgWord" aria-hidden="true">DAYTONA</div>
+
+    <div class="orbit-shell">
+      <div class="orbit-header">
+        <div>
+          <span class="editorial-tag" id="orbitTag">INTERACTIVE 3D ORBITAL SHOWCASE</span>
+          <h2 class="pro-heading orbit-h2">Three Circles. <span class="orbit-accent-word" id="orbitEm">Glacier Platinum.</span></h2>
+        </div>
+        <div class="orbit-live-meta">
+          <span class="orbit-ref" id="orbitRef">REF. 126506 · 950 PLATINUM</span>
+          <strong class="orbit-name" id="orbitName">Cosmograph Daytona</strong>
+          <span class="orbit-price" id="orbitPrice">₹72,50,000</span>
+        </div>
+      </div>
+
+      <div class="orbit-arena" id="orbitArena">
+        <svg class="orbit-arc-svg" viewBox="0 0 1100 520" fill="none" aria-hidden="true">
+          <ellipse cx="550" cy="300" rx="430" ry="185" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="5 7"/>
+          <ellipse cx="550" cy="300" rx="310" ry="132" stroke="rgba(230,195,106,0.18)" stroke-width="1"/>
+        </svg>
+        <div class="orbit-pods" id="orbitPods"></div>
+      </div>
+
+      <div class="orbit-controls">
+        <div class="orbit-color-strip" id="orbitColorStrip" role="tablist" aria-label="Orbit Colorway Switcher"></div>
+        <div class="orbit-arrows">
+          <button type="button" class="glass-btn-round" id="orbitPrev" aria-label="Rotate Left">‹</button>
+          <button type="button" class="glass-btn-round" id="orbitNext" aria-label="Rotate Right">›</button>
+        </div>
+      </div>
+    </div>
+    <div class="seam-fade-bottom dark-seam"></div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 4: 3D SEQUENCE #2 — LIQUID ALCHEMY -> 100% MOLTEN 18K IMPERIAL GOLD -->
+  <!-- ======================================================================= -->
+  <section class="pure-cinema-runway alchemy-runway" id="alchemy">
+    <div class="pure-cinema-sticky">
+      <div class="alchemy-live-bg" id="alchemyLiveBg"></div>
+      <canvas id="morphCanvas" class="pure-cinema-canvas blend-light" width="1600" height="900"></canvas>
+      <div class="pure-edge-fade gold-exit-fade"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 5: SEAMLESS GOLD-VELVET SWISS MASTERY STAGE (ZERO HARD SEAM!)       -->
+  <!-- Melts smoothly out of 100% Molten Gold & straight into Golden Gears!    -->
+  <!-- ======================================================================= -->
+  <section class="mastery-section" id="mastery">
+    <div class="mastery-top-bridge"></div>
+    <div class="mastery-glow" aria-hidden="true"></div>
+    <div class="mastery-shell">
+      <div class="mastery-head">
+        <span class="editorial-tag">SWISS HOROLOGY ARCHITECTURE</span>
+        <h2 class="pro-heading mastery-title">
+          Forged in Solid Gold.<br /><span class="gold-grad">Built Beyond Generations.</span>
+        </h2>
+      </div>
+
+      <div class="mastery-cards">
+        <div class="mastery-glass-card">
+          <span class="mg-num">950</span>
+          <strong>PLATINUM &amp; 18K GOLD</strong>
+          <p>Cast exclusively inside Rolex's private Geneva foundry for permanent mirror luster.</p>
+        </div>
+        <div class="mastery-glass-card">
+          <span class="mg-num">300+</span>
+          <strong>MICRO-MACHINED PARTS</strong>
+          <p>Interlocking brass gears, synthetic ruby bearings, and openworked 18K gold rotors.</p>
+        </div>
+        <div class="mastery-glass-card">
+          <span class="mg-num">−2/+2</span>
+          <strong>CHRONOMETER STANDARD</strong>
+          <p>Tested after full casing to twice the precision of official Swiss COSC benchmarks.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mastery-bottom-bridge"></div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 6: 3D SEQUENCE #3 — FRAMED SAPPHIRE CRYSTAL DIVE INTO GOLD GEARS    -->
+  <!-- Seamless golden glow framing on flanks (never plain harsh black box!)   -->
+  <!-- ======================================================================= -->
+  <section class="pure-cinema-runway heartbeat-runway" id="heartbeat">
+    <div class="pure-cinema-sticky">
+      <div class="pure-cinema-glow heartbeat-ambient"></div>
+      <div class="heartbeat-side-flanks" aria-hidden="true">
+        <div class="flank-rail left-flank">
+          <span>CALIBRE 4131</span>
+          <i class="flank-line"></i>
+          <span>GENÈVE</span>
+        </div>
+        <div class="flank-rail right-flank">
+          <span>44 RUBY JEWELS</span>
+          <i class="flank-line"></i>
+          <span>72H RESERVE</span>
+        </div>
+      </div>
+      <canvas id="heartbeatCanvas" class="pure-cinema-canvas blend-light" width="1600" height="900"></canvas>
+      <div class="pure-edge-fade"></div>
+    </div>
+  </section>
+
+  <!-- SEAMLESS SCROLL HANDOFF WATCH: ACT 6 (HEARTBEAT) -> ACT 7 (FIVE LEGENDS CIRCLE) -->
+  <div class="handoff-watch-layer" id="handoffWatchLayer" aria-hidden="true">
+    <div class="handoff-watch-glow" id="handoffWatchGlow"></div>
+    <img src="assets/watches/watch_01_daytona.webp" alt="" class="handoff-watch-img" id="handoffWatchImg" draggable="false" />
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 7: FIVE LEGENDS — SEAMLESS LUMINOUS STUDIO + ENHANCED MOTION FX     -->
+  <!-- Smooth gradient melt top & bottom · Glowing orbital sweep · Live Prices -->
+  <!-- ======================================================================= -->
+  <section class="icons-section" id="collection">
+    <div class="seam-fade-top dark-seam"></div>
+    <div class="icons-atmo-bg" id="iconsAtmoBg"></div>
+    <div class="icons-light-sweep" id="iconsLightSweep" aria-hidden="true"></div>
+    <div class="icons-mega-wm" id="iconsMegaWm" aria-hidden="true">DAYTONA</div>
+
+    <div class="icons-shell">
+      <div class="icons-top-row">
+        <div>
+          <span class="editorial-tag legend-tag">FIVE LEGENDS · GENEVA ARCHIVE</span>
+          <h2 class="pro-heading">Five Legends. <span class="legend-accent" id="iconsAccentTitle">Glacier Platinum.</span></h2>
+        </div>
+        <div class="icons-pills" id="iconsPills" role="tablist" aria-label="Select Legend Colorway"></div>
+      </div>
+
+      <div class="icons-spotlight">
+        <div class="circle-pedestal-stage" id="circlePedestalStage">
+          <div class="pedestal-glow" id="iconsWatchGlow"></div>
+          <div class="pedestal-pulse-wave" id="pedestalPulseWave" aria-hidden="true"></div>
+          <div class="pedestal-outer-ring" id="tickOrbitRing" aria-hidden="true"></div>
+          <div class="pedestal-inner-ring" aria-hidden="true"></div>
+          <img id="iconsSpotImg" src="assets/watches/watch_01_daytona.webp" alt="Rolex Legend in Circle Pedestal" draggable="false" />
+        </div>
+
+        <div class="icons-copy">
+          <div class="icons-ref" id="iconsRef">REF. 126506 · 950 PLATINUM</div>
+          <h3 class="icons-name" id="iconsName">Cosmograph Daytona</h3>
+          <p class="icons-desc" id="iconsDesc">Ice-blue sunburst dial &amp; chestnut Cerachrom tachymeter bezel forged for endurance legends.</p>
+
+          <div class="icons-spec-row">
+            <div><small>CALIBRE</small><strong id="iCal">4131 Perpetual</strong></div>
+            <div><small>CASE</small><strong id="iCase">40 mm · Platinum</strong></div>
+            <div><small>DEPTH</small><strong id="iDepth">100 m / 330 ft</strong></div>
+            <div><small>RESERVE</small><strong id="iRes">72 Hours</strong></div>
+          </div>
+
+          <div class="icons-footer-row">
+            <div>
+              <small>INDIA EX-SHOWROOM</small>
+              <strong class="icons-price" id="iconsPrice">₹72,50,000</strong>
+            </div>
+            <button type="button" class="liquid-gold-cta-btn" id="reserveBtn">
+              <span>Reserve Timepiece</span>
+              <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="circle-runway-viewport" id="runwayViewport">
+        <div class="circle-runway-track" id="runwayTrack"></div>
+      </div>
+    </div>
+    <div class="seam-fade-bottom dark-seam"></div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- ACT 8: FULL-WIDTH DAY & NIGHT CHROMALIGHT + EXPLODED + BASALT FINALE    -->
+  <!-- ======================================================================= -->
+  <section class="daynight-section" id="daynight">
+    <div class="seam-fade-top dark-seam"></div>
+    <div class="daynight-room-bg" id="daynightRoomBg"></div>
+
+    <div class="daynight-shell">
+      <div class="daynight-info">
+        <span class="editorial-tag">OPTICAL LUMINESCENCE</span>
+        <h2 class="pro-heading">
+          From Geneva Sunlight<br /><span class="ice-grad">to Electric Midnight.</span>
+        </h2>
+        <p class="pro-body">
+          Drag the optical blade across the dial to watch the studio dim live into zero-lux darkness as Rolex Chromalight hour markers blaze electric blue.
+        </p>
+
+        <div class="dn-lux-meter">
+          <div>
+            <small>STUDIO ILLUMINATION</small>
+            <strong id="dnLuxReadout">2,800 LUX · TWILIGHT TRANSITION</strong>
+          </div>
+          <div class="dn-lux-bar"><div class="dn-lux-fill" id="dnLuxFill"></div></div>
+        </div>
+
+        <div class="dn-mode-pills">
+          <button type="button" class="dn-pill" data-split="100">Geneva Daylight</button>
+          <button type="button" class="dn-pill active" data-split="50">50 / 50 Split</button>
+          <button type="button" class="dn-pill" data-split="0">Midnight Lume</button>
+        </div>
+      </div>
+
+      <div class="daynight-stage-wrap">
+        <div class="daynight-stage" id="lumeSliderBox" aria-label="Daylight to Night Chromalight Comparison">
+          <img src="assets/watches/watch_06_lume_darkroom.webp" alt="Midnight Chromalight Glow" class="dn-img" draggable="false" />
+          <div class="dn-clip" id="lsClip">
+            <img src="assets/watches/watch_01_daytona_darkroom.webp" alt="Geneva Daylight Platinum Daytona" class="dn-img" draggable="false" />
+          </div>
+          <div class="dn-divider" id="lsDivider">
+            <div class="dn-beam"></div>
+            <div class="dn-knob">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <span class="dn-corner-badge left">DAYLIGHT · 5600K</span>
+          <span class="dn-corner-badge right">CHROMALIGHT · 0 LUX</span>
+        </div>
+      </div>
+    </div>
+    <div class="seam-fade-bottom dark-seam"></div>
+  </section>
+
+  <section class="vault-finale-section" id="vault">
+    <div class="vault-shell">
+      <div class="exploded-card">
+        <img src="assets/watches/exploded_macro.webp" alt="Exploded Mechanical Calibre Blueprint" loading="lazy" />
+        <div class="exploded-card-copy">
+          <span class="editorial-tag">MANUFACTURE GENÈVE</span>
+          <h3>Over 300 Micro-Machined Parts.<br /><span class="gold-grad">Assembled by Hand.</span></h3>
+          <p>Every openworked 18K gold rotor, synthetic ruby jewel bearing, and blue Parachrom hairspring built to endure generations.</p>
+        </div>
+      </div>
+
+      <div class="basalt-finale">
+        <img src="assets/watches/vault_showroom.webp" alt="Rolex Five Legends on Volcanic Basalt" loading="lazy" />
+        <div class="basalt-fade"></div>
+        <div class="basalt-content">
+          <svg class="rolex-crown-top finale-crown" viewBox="0 0 64 50" fill="none" aria-hidden="true">
+            <path d="M13 40h38v4.2H13V40zm2.4-4.2L8.5 15.5l9.8 11.8L22.5 10l9.5 17.2L41.5 10l4.2 17.3 9.8-11.8-6.9 20.3H15.4z" fill="currentColor"/>
+            <circle cx="8.5" cy="12" r="2.6" fill="currentColor"/>
+            <circle cx="22.5" cy="6.8" r="2.8" fill="currentColor"/>
+            <circle cx="32" cy="4" r="3.1" fill="currentColor"/>
+            <circle cx="41.5" cy="6.8" r="2.8" fill="currentColor"/>
+            <circle cx="55.5" cy="12" r="2.6" fill="currentColor"/>
+          </svg>
+          <span class="rolex-wordmark finale-rolex">ROLEX</span>
+          <h2>Crafted Beyond <span class="gold-grad">Time.</span></h2>
+          <p>3D Spatial Horology Experience designed by Lokesh M (@loki.uiux) — Innovation Hacks.</p>
+          <div class="basalt-btns">
+            <a href="#journey" class="liquid-gold-cta-btn">Replay Experience</a>
+            <a href="https://innovationhacks.in" target="_blank" rel="noopener" class="liquid-ghost-btn">innovationhacks.in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-wrap">
+      <strong>LOKI.UIUX</strong>
+      <span>Swiss 3D Spatial UI/UX · Co-Founder, Innovation Hacks · Day 02 Edition</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Vault Reservation Confirmed</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
